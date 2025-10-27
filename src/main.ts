@@ -18,9 +18,9 @@ import {
   cart,
   settings, 
   star,
-  starHalf
-}
-from 'ionicons/icons';
+  starHalf,
+  }from 'ionicons/icons';
+
 import { bootstrapApplication } from '@angular/platform-browser';
 import { RouteReuseStrategy, provideRouter, withPreloading, PreloadAllModules } from '@angular/router';
 import { IonicRouteStrategy, provideIonicAngular } from '@ionic/angular/standalone';
@@ -36,6 +36,19 @@ import { provideFirestore } from '@angular/fire/firestore';
 import { environment } from './environments/environment';
 
 
+
+bootstrapApplication(AppComponent, {
+  providers: [
+    { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },
+    provideIonicAngular(),
+    provideRouter(routes, withPreloading(PreloadAllModules)),
+
+    // Firebase providers (inicializa con tu environment.firebase)
+    provideFirebaseApp(() => initializeApp(environment.firebase)),
+    provideFirestore(() => getFirestore()),
+  ],
+  
+});
 addIcons({
   'home-outline': homeOutline,
   'pricetag-outline': pricetagOutline,
@@ -69,5 +82,4 @@ bootstrapApplication(AppComponent, {
     provideFirebaseApp(() => initializeApp(environment.firebase)),
     provideFirestore(() => getFirestore()),
   ],
-  
 });

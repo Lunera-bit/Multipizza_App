@@ -47,8 +47,21 @@ export class FooterComponent {
 
   // show loader then navigate; AppComponent will hide loader on navigation end
   navigate(route: string) {
+    // normalizar rutas (quitar query/fragment y slashes finales)
+    const normalize = (r: string) => (r?.split('?')[0] ?? r).replace(/\/+$/, '') || '/';
+    const target = normalize(route);
+    const current = normalize(this.activeRoute);
+
+    // si ya estamos en la misma ruta: no mostrar loader ni navegar,
+    // solo disparar la animación del botón
+    if (target === current) {
+      this.animatedRoute = route;
+      setTimeout(() => (this.animatedRoute = null), 420);
+      return;
+    }
+
+    // mostrar loader y navegar
     this.loader.show('Cargando...');
-    // small delay to ensure loader renders before navigation
     setTimeout(() => this.router.navigateByUrl(route), 30);
   }
 }
